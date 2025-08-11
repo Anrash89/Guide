@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TAI YAN · Внутренние гайды</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo"><span class="logo-mark"></span> TAI YAN · Гайды</div>
+    <form class="search" action="guides/index.html">
+      <input id="q" name="q" placeholder="Найти гайд… (нажми /)" autocomplete="off">
+      <button class="btn" type="submit">Поиск</button>
+    </form>
+    <a class="btn" href="about.html">Справка</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="section-title">
+    <h2>Категории</h2>
+    <a class="btn" href="guides/index.html">Открыть каталог</a>
+  </section>
+  <div id="cats" class="grid"></div>
+
+  <section class="section-title">
+    <h2>Новое</h2>
+    <a class="btn" href="changelog.html">История изменений</a>
+  </section>
+  <div id="grid" class="grid"></div>
+</main>
+
+<dialog id="videoModal" class="modal">
+  <header>
+    <strong>Быстрый просмотр</strong>
+    <button id="closeModal" class="close" aria-label="Закрыть">✕</button>
+  </header>
+  <div class="body"></div>
+</dialog>
+
+<footer class="footer">© 2025 TAI YAN · Внутренний портал гайдов</footer>
+
+<script src="assets/js/app.js"></script>
+<script>
+(async function(){
+  await loadData();
+  // render categories
+  const cats = [...new Set(DATA.map(x=>x.category))];
+  const el = document.getElementById('cats');
+  el.innerHTML = cats.map(c=>`
+    <a class="card" href="guides/index.html?category=${encodeURIComponent(c)}">
+      <img src="assets/thumbs/gpt-android-setup.jpg" alt="${c}">
+      <div class="meta">
+        <h3>${c}</h3>
+        <div class="chips"><span class="chip">перейти</span></div>
+      </div>
+    </a>
+  `).join('');
+  // render "new" selection
+  state.set('type',''); state.set('category',''); state.set('tags',''); state.set('q','');
+  renderGrid('#grid'); initModal();
+})();
+</script>
+</body>
+</html>

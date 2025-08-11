@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "gpt-android-setup",
+    "title": "Запуск GPT на Android (VPN + установка)",
+    "type": "video",
+    "category": "Запуск нейросетей",
+    "tags": [
+      "android",
+      "vpn",
+      "установка"
+    ],
+    "duration": 95,
+    "updatedAt": "2025-08-10",
+    "author": "TAI YAN Team",
+    "thumb": "assets/thumbs/gpt-android-setup.jpg",
+    "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "isNew": true
+  },
+  {
+    "slug": "prompt-engineering-basics",
+    "title": "Основы промт-инжиниринга: быстрый старт",
+    "type": "text",
+    "category": "Промт-инжиниринг",
+    "tags": [
+      "основы",
+      "лучшие практики"
+    ],
+    "updatedAt": "2025-08-08",
+    "author": "TAI YAN Team",
+    "thumb": "assets/thumbs/prompt-engineering-basics.jpg"
+  }
+]
